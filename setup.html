@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Preparar almacenamiento</title></head>
+<body style="font:18px system-ui;padding:20px">
+<p>Preparando el almacenamiento…</p><pre id="out"></pre>
+<script>
+(async()=>{
+ const o=document.getElementById("out");
+ try{
+  const r=await fetch("https://jsonblob.com/api/jsonBlob",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({people:{},claims:{},config:{},papelera:{}})});
+  const hs=[];r.headers.forEach((v,k)=>hs.push(k+": "+v));
+  o.textContent="STATUS "+r.status+"\nID "+(r.headers.get("x-jsonblob-id")||"")+"\nLOCATION "+(r.headers.get("location")||"")+"\n"+hs.join("\n");
+ }catch(e){o.textContent="ERROR "+e}
+})();
+</script></body></html>
